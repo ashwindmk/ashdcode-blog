@@ -1,0 +1,35 @@
+<footer class="common-footer">
+    {{ $languagesCount := $.Site.Home.AllTranslations }}
+    {{ if gt $languagesCount 1 }}
+        {{ partial "languageSelect.html" . }}
+    {{ end }}
+
+    <div class="common-footer-bottom">
+        {{ if .Site.Menus.footer }}
+            {{ $currentPage := . }}
+            <ul class="footer-menu">
+            {{ range .Site.Menus.footer }}
+            <li><a class="{{if or ($currentPage.IsMenuCurrent "footer" .) ($currentPage.HasMenuCurrent "footer" .) }} active{{end}}" href="{{ .URL | absLangURL }}" title="{{ .Title }}">{{ .Name }}</a></li>
+            {{ end }}
+            </ul>
+        {{ end }}
+        <div class="copyright">
+            <p>
+                © {{ if isset .Site.Params "author"}}{{ .Site.Params.author }}, {{end}}{{ now.Year }}<br>
+                {{ if isset .Site.Params "github" }}
+                    <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;
+                {{ end }}
+                {{ if isset .Site.Params "linkedin" }}
+                    <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">Linkedin</a> &nbsp;
+                {{ end }}
+                {{ if isset .Site.Params "stackoverflow" }}
+                    <a href="{{ .Site.Params.stackoverflow }}" target="_blank" rel="noopener noreferrer">Stackoverflow</a> &nbsp;
+                {{ end }}
+                <br/><br/>
+                <!-- {{ i18n "powered" | humanize }} <a target="_blank" rel="noopener noreferrer" href="https://gohugo.io/">Hugo</a>, {{ i18n "theme" }} <a target="_blank" rel="noopener noreferrer" href="https://github.com/mitrichius/hugo-theme-anubis">Anubis</a>. -->
+            </p>
+        </div> 
+
+        {{ partial "themeSwitcher.html" . }}   
+    </div>
+</footer>

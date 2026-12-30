@@ -1,0 +1,34 @@
+baseURL = "https://ashwindmk.github.io/ashdcode-blog/"
+locale = "en-us"
+title = "ASH-D-CODE"
+theme = "anubis"
+enableRobotsTXT = true
+
+[params]
+    author = "Ashwin Dinesh"
+    description = "Notes on mobile, SDK architecture and engineering by Ashwin Dinesh."
+    env = "production"
+    style = "dark"
+    dateFormat = "02 Jan 2006"
+    github = "https://github.com/ashwindmk"
+    linkedin = "https://www.linkedin.com/in/ashwin-dinesh-99452188/"
+    stackoverflow = "https://stackoverflow.com/users/6662058/ashwin"
+
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    pageRef = "/about"
+    weight = 1
+
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 2
+
+  [[menu.main]]
+    identifier = "archive"
+    name = "Archive"
+    pageRef = "/posts"
+    weight = 3
